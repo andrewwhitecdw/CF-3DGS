@@ -290,6 +290,8 @@ class Pose():
     def compose(self, pose_list):
         # compose a sequence of poses together
         # pose_new(x) = poseN o ... o pose2 o pose1(x)
+        if len(pose_list) == 0:
+            raise ValueError("pose_list must contain at least one pose.")
         pose_new = pose_list[0]
         for pose in pose_list[1:]:
             pose_new = self.compose_pair(pose_new, pose)
